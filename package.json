@@ -1,0 +1,35 @@
+{
+  "name": "trackmosaic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A sleek, web-based project management platform with interactive mosaic layout",
+  "workspaces": [
+    "packages/frontend",
+    "packages/backend",
+    "packages/shared",
+    "packages/plugin-sdk"
+  ],
+  "scripts": {
+    "dev": "npm run dev:backend & npm run dev:frontend",
+    "dev:backend": "npm run dev --workspace=@trackmosaic/backend",
+    "dev:frontend": "npm run dev --workspace=@trackmosaic/frontend",
+    "dev:ai": "cd packages/ai-engine && pip install -r requirements.txt && npm run dev",
+    "build": "npm run build --workspaces",
+    "build:backend": "npm run build --workspace=@trackmosaic/backend",
+    "build:frontend": "npm run build --workspace=@trackmosaic/frontend",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "db:migrate": "npm run db:migrate --workspace=@trackmosaic/backend",
+    "db:seed": "npm run db:seed --workspace=@trackmosaic/backend"
+  },
+  "devDependencies": {
+    "@types/ms": "^2.1.0",
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
